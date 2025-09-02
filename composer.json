@@ -1,0 +1,18 @@
+{
+    "name": "redjanrajabaly/escape-game-booking",
+    "description": "Gestion de réservations Escape Game",
+    "autoload": {
+        "psr-4": {
+            "Redjanrajabaly\\EscapeGameBooking\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Redjan Rajabaly",
+            "email": "redjanrajabaly@gmail.com"
+        }
+    ],
+    "require-dev": {
+        "phpunit/phpunit": "^9.6"
+    }
+}

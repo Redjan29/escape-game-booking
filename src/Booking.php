@@ -1,34 +1,33 @@
 <?php
+namespace Redjanrajabaly\EscapeGameBooking;
 
 class Booking
 {
-    private $reservations = [];
-    private $openingHours = ['09:00', '22:00'];
-    private $minAge = 12;
+    private array $reservations = [];
+    private array $openingHours = ['09:00', '22:00'];
+    private int $minAge = 12;
 
     /**
      * Vérifie si une salle est disponible à une date donnée.
      * @param string $date (format: "Y-m-d H:i")
      * @param string $room (ex: "Room 1")
-     * @return bool
      */
     public function checkAvailability(string $date, string $room): bool
     {
-        $dateTime = new DateTime($date);
+        $dateTime = new \DateTime($date);
         $currentHour = $dateTime->format('H:i');
 
-        // Vérifie les horaires d'ouverture
+        // Horaires d'ouverture
         if ($currentHour < $this->openingHours[0] || $currentHour > $this->openingHours[1]) {
             return false;
         }
 
-        // Vérifie si la salle est déjà réservée
+        // Créneau déjà réservé ?
         foreach ($this->reservations as $reservation) {
             if ($reservation['room'] === $room && $reservation['date'] === $date) {
                 return false;
             }
         }
-
         return true;
     }
 
@@ -37,7 +36,7 @@ class Booking
      * @param string $date
      * @param string $room
      * @param array $players (ex: ["Alice", "Bob"])
-     * @return bool (true si réservation réussie)
+     * @return bool true si la réservation a été ajoutée
      */
     public function book(string $date, string $room, array $players): bool
     {
@@ -46,18 +45,16 @@ class Booking
         }
 
         $this->reservations[] = [
-            'date' => $date,
-            'room' => $room,
-            'players' => $players
+            'date'    => $date,
+            'room'    => $room,
+            'players' => $players,
         ];
-
         return true;
     }
 
     /**
-     * Valide que tous les joueurs ont +12 ans.
+     * Vérifie que tous les joueurs ont au moins 12 ans.
      * @param array $ages (ex: [14, 15, 12])
-     * @return bool
      */
     public function validateAge(array $ages): bool
     {
@@ -69,10 +66,7 @@ class Booking
         return true;
     }
 
-    /**
-     * Récupère toutes les réservations (pour les tests).
-     * @return array
-     */
+    /** (optionnel) Récupère toutes les réservations en mémoire. */
     public function getReservations(): array
     {
         return $this->reservations;
